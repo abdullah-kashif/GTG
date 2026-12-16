@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.netlify/
-node_modules/
-.env
-.env.*
-!.env.example
-qa-artifacts/
-*.zip
