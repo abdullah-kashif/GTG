@@ -1,42 +1,19 @@
-# GTG — updated GitHub and Netlify package
+# GTG website — Version 9 update (17 December 2026)
 
-This package contains the updated website supplied on 16 December 2026. It uses a repository-root homepage and keeps the current content, design, RFQ behavior and clean page routes.
+Updated source supplied in GTG_Website_Source_V9 (1).zip, prepared for the existing GTG GitHub repository and Netlify root deployment.
 
-```text
-index.html                  Homepage
-products/, solutions/, ...  Website pages; each contains index.html
-assets/
-  css/style.css             Styles
-  js/app.js                 Browser interactions
-  images/                   Logo and website photographs
-  data/search-index.json    Search data
-  documents/                Corporate profile PDF
-src/                        Editable Python generator and content
-  build.py
-  content.py
-  catalog_expansion.py
-  brands.py
-  check.py
-docs/                       Original notes and validation
-netlify.toml                Publish directory: .
-404.html                    Missing-page fallback
-DEPLOYMENT.md               Upload instructions
-```
+- index.html and the page directories are at the repository root.
+- assets/ contains the supplied images and other media.
+- style.css, app.js, project-rfq.js, server-builder.js and server-rules.js remain together at the web root, matching the supplied release URLs.
+- search-index.json, rfq-models.json and server-profiles.json are runtime data files; keep them at the root.
+- src/ contains editable Python code and curated source data.
+- tests/ contains the server-rules tests.
+- docs/ contains the original release notes and validation results.
 
-## Deploy
+Netlify: publish directory `.`, base directory empty, package directory empty, build command empty. The included netlify.toml defines this. No Python or npm build is required to deploy the bundled static pages.
 
-Upload the contents of this folder directly to the intended GitHub repository root. Do not put this whole folder inside another repository subfolder. Netlify: publish directory `.` (one dot), base directory empty, package directory empty, build command empty. No Python or npm command is required for deployment.
+Optional edits: run `python src/build.py` with Python 3 to regenerate HTML and runtime data at the root, then `python src/check.py` and `node --test tests/server-rules.test.cjs`. The source and test paths have been adjusted from dist/ to the root. Python regeneration was not executed locally because Python is unavailable.
 
-For an existing repository, back up the old checkout and replace its old website files with this package while preserving `.git` and unrelated project configuration. Copying over an older version without removing obsolete pages can leave the old pages available. See DEPLOYMENT.md.
+Preview over HTTP, for example `python -m http.server 8000`. Root-relative URLs need a web server. RFQ and BOM workflows prepare browser-local drafts; the supplied preview wording and robots settings are preserved.
 
-## Edit and rebuild
-
-Edit `src/content.py`, `src/catalog_expansion.py` and `src/brands.py` for content; `src/build.py` for templates. Run `python src/build.py` with Python 3 to regenerate root and nested HTML pages and `assets/data/search-index.json`. Run `python src/check.py` for link, heading, ID, navigation-control and search-index checks. Scripts now resolve the project root from their own location. The Python commands have not been executed in this environment because Python is unavailable.
-
-Styles and browser behavior live in `assets/css/style.css` and `assets/js/app.js`. Existing images and PDF are bundled; they do not need regeneration. Preview over HTTP rather than double-clicking the HTML files, because asset and navigation URLs start from the site root.
-
-## Current behavior
-
-The RFQ form prepares a local draft; it does not send an enquiry or use a database, CRM or mail service. Search loads its bundled JSON file. The supplied noindex/nofollow metadata and private-preview wording are retained. A private gate from the previous hosting platform is not transferred to Netlify.
-
-The original source folder was backed up before restructuring. No GitHub push or Netlify deployment was performed while preparing this package.
+Source cache files and the ChatGPT Sites manifest are excluded from this GitHub deployment. Original release notes are retained in docs/ORIGINAL_DEPLOYMENT.txt; their historical dist/ path is superseded by these instructions.

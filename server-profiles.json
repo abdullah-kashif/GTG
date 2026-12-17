@@ -1,0 +1,67 @@
+{
+  "revision": "2026-12-16",
+  "sources": {
+    "c220": ["Cisco C220 M7 installation guide", "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C220M7/install/b-c220-m7-installation-guide/m-servicing.html"],
+    "c240": ["Cisco C240 M7 installation guide", "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/C240M7/install/b-cisco-c240-m7-install/m-maintaining.html"],
+    "ciscoExample": ["Cisco published example configurations", "https://www.cisco.com/c/dam/en/us/td/docs/voice_ip_comm/uc_system/virtualization/cisco-collaboration-infrastructure.html"],
+    "hpe": ["HPE ProLiant DL380 Gen11 QuickSpecs", "https://www.hpe.com/int/en/collaterals/collateral.a50004307enw.html"]
+  },
+  "profiles": [
+    {
+      "id":"cisco-c220-m7s","brand":"Cisco","family":"UCS C-Series","model":"UCS C220 M7S","base":"UCSC-C220-M7S","variant":"1U · 10-bay SFF · SAS RAID profile",
+      "aliases":["Cisco UCS C220 M7","Cisco C220 M7","UCS C220 M7","C220 M7","C220 M7S","Cisco UCS C220 M7S"],
+      "sources":["c220","ciscoExample"],"maxBays":10,"availableBays":10,"moduleCounts":[4,6,8,12,16],"preferChannels":true,
+      "cpus":[{"id":"4510t","name":"Intel Xeon Silver 4510T (5th Gen, 12 cores)","pid":"UCS-CPU-I4510T","max":1,"memory":"cisco5","heat":"UCSC-HSLP-C220M7"}],
+      "drives":[{"id":"sas600","name":"600 GB 12G SAS SFF HDD","pid":"UCS-HD600G10KJ4-D","tb":0.6}],
+      "controller":{"name":"Cisco tri-mode RAID controller","pid":"UCSC-RAID-M1L16"},
+      "nic":{"name":"OCP 3.0 dual 10GbE copper NIC","pid":"UCSC-O-ID10GC-D"},
+      "psu":{"name":"1200 W AC power supply","pid":"UCSC-PSU1-1200W-D"},
+      "rail":{"name":"Cisco rack rail kit","pid":"UCSC-RAIL-D"},
+      "dependent":[["Controller cable","CBL-SAS-C220M7"],["RAID battery bracket","UCSC-RDBKT-22XM7"],["RAID supercap","UCS-SCAP-D"],["Supercap cable","CBL-SCAP-C220-D"],["OCP mounting kit","UCSC-OCP3-KIT-D"]],
+      "blank":{"name":"SFF drive-bay blank","pid":"UCSC-BBLKD-M7"},
+      "dimmBlank":{"name":"Unused DIMM slot blank","pid":"UCS-DDR5-BLK"}
+    },
+    {
+      "id":"cisco-c240-m7sx","brand":"Cisco","family":"UCS C-Series","model":"UCS C240 M7SX","base":"UCSC-C240-M7SX","variant":"2U · SFF · SAS RAID profile (pilot capped at 16 active bays)",
+      "aliases":["Cisco UCS C240 M7","Cisco C240 M7","UCS C240 M7","C240 M7","C240 M7SX","Cisco UCS C240 M7SX"],
+      "sources":["c240","ciscoExample"],"maxBays":24,"availableBays":16,"moduleCounts":[4,6,8,12,16],"preferChannels":true,
+      "cpus":[{"id":"6526y","name":"Intel Xeon Gold 6526Y (5th Gen, 16 cores)","pid":"UCS-CPU-I6526Y","max":2,"memory":"cisco5","heat":"UCSC-HSHP-C240M7"}],
+      "drives":[{"id":"sas600","name":"600 GB 12G SAS SFF HDD","pid":"UCS-HD600G10KJ4-D","tb":0.6}],
+      "controller":{"name":"Cisco tri-mode RAID controller","pid":"UCSC-RAID-MP1L32"},
+      "nic":{"name":"OCP 3.0 dual 10GbE copper NIC","pid":"UCSC-O-ID10GC-D"},
+      "psu":{"name":"1200 W AC power supply","pid":"UCSC-PSU1-1200W-D"},
+      "rail":{"name":"Cisco rack rail kit","pid":"UCSC-RAIL-D"},
+      "dependent":[["Controller cable","CBL-SDSAS-C240M7"],["RAID battery bracket","UCSC-SDBKT-24XM7"],["RAID supercap","UCS-SCAP-D"],["Supercap cable","CBL-SCAPSD-C240-D"]],
+      "blank":{"name":"SFF drive-bay blank","pid":"UCSC-BBLKD-M7"},
+      "dimmBlank":{"name":"Unused DIMM slot blank","pid":"UCS-DDR5-BLK"}
+    },
+    {
+      "id":"hpe-dl380-g11-8sff","brand":"HPE","family":"ProLiant DL300 rack servers","model":"ProLiant DL380 Gen11","base":"P52534-B21","variant":"2U · 8SFF Networking Choice CTO · embedded SATA software RAID profile",
+      "aliases":["HPE ProLiant DL380 Gen11","HP DL380 Gen11","HPE DL380 Gen11","DL380 Gen11","ProLiant DL380 Gen11"],
+      "sources":["hpe"],"maxBays":8,"availableBays":8,"moduleCounts":[2,4,8,16],"preferChannels":true,
+      "cpus":[
+        {"id":"4410y","name":"Intel Xeon Silver 4410Y (4th Gen, 12 cores)","pid":"P49610-B21","max":2,"memory":"hpe4","heat":""},
+        {"id":"4510","name":"Intel Xeon Silver 4510 (5th Gen, 12 cores)","pid":"P67091-B21","max":2,"memory":"hpe5","heat":""}
+      ],
+      "drives":[
+        {"id":"sata960","name":"960 GB SATA SFF BC mixed-use SSD","pid":"P40503-B21","tb":0.96},
+        {"id":"sata1920","name":"1.92 TB SATA SFF BC mixed-use SSD","pid":"P40504-B21","tb":1.92}
+      ],
+      "software":true,
+      "controller":{"name":"Embedded SATA software RAID","pid":""},
+      "nic":{"name":"Dual-port 10GbE BASE-T OCP3 adapter","pid":"P10097-B21"},
+      "psu":{"name":"800 W Flex Slot Platinum AC power kit","pid":"P38995-B21"},
+      "rail":{"name":"Check included rail kit and rack fit","pid":""},
+      "dependent":[["Confirm SATA controller cabling, OS/driver support and boot mode",""],["Select fan kit and heatsinks for the exact CPU, cage and ambient limits",""]]
+    }
+  ],
+  "identificationOnly": [
+    {"brand":"HPE","family":"ProLiant DL300 rack servers","model":"ProLiant DL380 Gen11 8SFF preconfigured","base":"P52560-B21","variant":"Factory base includes Xeon Silver 4410Y, 32 GB RAM, MR408i-o and an 800 W PSU. Inspect the actual machine before sizing an upgrade.","source":"https://www.hpe.com/emea_middle_east/en/collaterals/collateral.a50004307enw.html"},
+    {"brand":"HPE","family":"ProLiant DL300 rack servers","model":"ProLiant DL380 Gen11 12LFF preconfigured","base":"P52562-B21","variant":"12LFF factory SKU; do not apply the 8SFF profile.","source":"https://www.hpe.com/emea_middle_east/en/collaterals/collateral.a50004307enw.html"}
+  ],
+  "memory": {
+    "cisco5": {"type":"DDR5-5600 RDIMM", "options":[[16,"UCS-MRX16G1RE3"],[32,"UCS-MRX32G1RE3"],[64,"UCS-MRX64G2RE3"]]},
+    "hpe4": {"type":"DDR5-4800 Registered Smart Memory", "standalone":true,"options":[[16,"P43322-B21"],[32,"P43328-B21"],[64,"P43331-B21"]]},
+    "hpe5": {"type":"DDR5-5600 Registered Smart Memory", "standalone":true,"options":[[16,"P64705-B21"],[32,"P64706-B21"],[64,"P64707-B21"]]}
+  }
+}

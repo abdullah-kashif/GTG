@@ -28,6 +28,6 @@ for f,page in pages.items():
         assert dst.exists(),(f,ref,dst)
         if u.fragment: assert pages[dst].ids[u.fragment]==1,(f,ref)
         refs+=1
-index=json.loads((root/'assets/data/search-index.json').read_text(encoding='utf-8'))
+index=json.loads((root/'search-index.json').read_text(encoding='utf-8'))
 assert all(root/e['url'].strip('/')/'index.html' in pages for e in index)
 print(f'Checked {len(pages)} pages, {refs} local references, {len(index)} search entries, unique headings, and menu control targets.')

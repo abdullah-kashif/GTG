@@ -1,0 +1,31 @@
+GTG | Sales-First Test Website — Version 9
+Hosted release: https://gtg-sales-first-test.ejaz496464.chatgpt.site/
+Source revision: 654f20be65da3bee5b24de0300e64ca79e53f4ae
+
+PACKAGE
+dist/  Ready-to-host static website, including approved navigation, product
+       references, RFQ builder, server BOM configurator, assets and PDFs.
+src/   Python page-generation source, content and the curated model/rules
+       data used by this release.
+tests/ Automated server rules tests.
+.openai/ Original ChatGPT Sites project manifest; keep as a release reference.
+README_DEPLOYMENT.txt is an export-only addition; the website is unchanged.
+
+REVIEW OR DEPLOY
+1. Keep the complete dist/ tree. Serve its contents as the document root of
+   a dedicated test domain/subdomain so absolute asset and page URLs work.
+2. Use HTTPS and restrict staging at the hosting layer before exposing it.
+   The private access settings on ChatGPT Sites do not transfer to another
+   host. The page's private-preview label and noindex are not access controls.
+3. Use test data only. RFQ and BOM preparation/export stay in the browser.
+   No CRM record is created and no email or quote is submitted.
+4. Optional local review from this extracted folder:
+   python3 -m http.server 8000 --directory dist --bind 127.0.0.1
+   Open http://127.0.0.1:8000/ (do not open index.html via file://).
+5. Rebuild/validate from the extracted folder if editing:
+   python3 src/build.py
+   python3 src/check.py
+   node --test tests/server-rules.test.cjs
+
+The raw import workbooks, Git history, and access credentials are not included.
+The curated data already in src/ is sufficient to build this release.
